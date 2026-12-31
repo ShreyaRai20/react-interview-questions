@@ -1,1 +1,42 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #2b1f4b;
+  --color-ink-soft: #4d4268;
+  --color-paper: #f5f3fa;
+  --color-sun: #ffe08a;
+  --color-mint: #bdeedd;
+  --color-blush: #ffc9dc;
+  --color-haze: #cfd8ff;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+
+  /* Show => and === exactly as they are typed */
+  pre {
+    font-variant-ligatures: none;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
