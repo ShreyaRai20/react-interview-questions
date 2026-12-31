@@ -12,14 +12,24 @@ function App() {
       </main>
       <footer className="mt-20 flex flex-wrap items-center justify-between gap-x-6 border-t border-haze pt-6">
         <p>Created by <span className="font-bold">Shreya Rai</span></p>
-        <a
-          href="https://www.instagram.com/its.shreyarai/"
-          target="_blank"
-          rel="noreferrer"
-          className="py-2 underline hover:no-underline"
-        >
-          Instagram
-        </a>
+        <div className="flex gap-6">
+          <a
+            href="https://www.linkedin.com/in/shreyarai20"
+            target="_blank"
+            rel="noreferrer"
+            className="py-2 underline hover:no-underline"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://www.instagram.com/its.shreyarai/"
+            target="_blank"
+            rel="noreferrer"
+            className="py-2 underline hover:no-underline"
+          >
+            Instagram
+          </a>
+        </div>
       </footer>
       <ScrollRestoration />
     </div>
