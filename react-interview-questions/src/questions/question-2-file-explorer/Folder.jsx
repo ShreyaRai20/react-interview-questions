@@ -1,86 +1,70 @@
+// #chunk
+import { useState } from 'react'
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFolder } from '@fortawesome/free-solid-svg-icons';
-import { useState } from 'react';
+function Folder({ node, onInsert }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [adding, setAdding] = useState(null) // null, 'folder' or 'file'
 
+  if (!node.isFolder) {
+    return <p className="py-1.5">📄 {node.name}</p>
+  }
 
-function Folder({ explorer, handleInsertNode }) {
+  // #chunk
+  const startAdding = (type) => {
+    setIsOpen(true)
+    setAdding(type)
+  }
 
-    const [expand, setExpand] = useState(false)
-    const [showInput, setShowInput] = useState({
-        visible: false,
-        isFolder: null
-    })
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape') setAdding(null)
 
-    const handleNewFolder = (e, isFolder) => {
-        e.stopPropagation()
-        setExpand(true)
-        setShowInput({
-            visible: true,
-            isFolder: isFolder
-        })
+    const name = e.target.value.trim()
+    if (e.key === 'Enter' && name) {
+      onInsert(node.id, name, adding === 'folder')
+      setAdding(null)
     }
+  }
 
-    const onAddFolder = (e) => {
-        if (e.key === 'Enter' && e.target.value) {
+  // #chunk
+  const buttonStyle = 'rounded-lg bg-white px-2 py-1 text-sm'
 
-            handleInsertNode({ folderId: explorer.id, item: e.target.value, isFolder: showInput.isFolder })
-            setShowInput({ ...showInput, visible: false })
-        }
-    }
+  return (
+    <div>
+      <div className="mt-1.5 flex max-w-sm items-center gap-1.5 rounded-lg bg-gray-200 p-1.5">
+        <button
+          className="flex-1 text-left"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? '📂' : '📁'} {node.name}
+        </button>
+        <button className={buttonStyle} onClick={() => startAdding('folder')}>
+          Folder +
+        </button>
+        <button className={buttonStyle} onClick={() => startAdding('file')}>
+          File +
+        </button>
+      </div>
 
-    if (explorer.isFolder) {
-        return (
-            <div style={{ marginTop: 5 }}>
-                <div className='mt-1.5 bg-gray-400 flex justify-between p-1 w-[300px] cursor-pointer' onClick={() => setExpand((prev) => !prev)} >
-                    <span>
-                        <FontAwesomeIcon icon={faFolder} style={{ color: 'gold' }} />
-                        {explorer.name}
-                    </span>
-                    <div className='flex gap-1'>
-                        <button className='text-sm bg-white p-1 rounded-lg cursor-pointer' onClick={(e) => handleNewFolder(e, true)}>Folder +</button>
-                        <button className='text-sm bg-white p-1 rounded-lg cursor-pointer' onClick={(e) => handleNewFolder(e, false)}>File +</button>
-                    </div>
-                </div>
-                <div style={{ display: expand ? 'block' : 'none' }} className='pl-5'>
-
-                    {
-                        showInput.visible ? (
-                            <div className='flex align-items-center gap-1'>
-                                <span>
-                                    {
-                                        showInput.isFolder ?
-                                            <FontAwesomeIcon icon={faFolder} style={{ color: 'gold' }} /> :
-                                            '📄'
-                                    }
-                                </span>
-                                <input
-                                    className='mt-1 p-1 flex border-1 border-gray-500'
-                                    type='text'
-                                    placeholder='type name'
-                                    onBlur={() => setShowInput({ ...showInput, visible: false })}
-                                    autoFocus
-                                    onKeyDown={(e) => onAddFolder(e)}
-                                />
-                            </div>
-                        )
-
-                            : ''
-                    }
-
-                    {explorer.items.map((exp) => (
-                        <Folder key={exp.id} explorer={exp} handleInsertNode={handleInsertNode} />
-                    ))}
-                </div>
-            </div >
-        )
-    } else {
-        return (
-            < span className='mt-1.5 pl-1.5 flex flex-col'>
-                📄 {explorer.name}
-            </span >
-        )
-    }
+      {isOpen && (
+        <div className="pl-6">
+          {adding && (
+            <input
+              autoFocus
+              className="mt-1.5 rounded border px-2 py-1"
+              aria-label={`New ${adding} name`}
+              placeholder={`New ${adding} name`}
+              onKeyDown={handleKeyDown}
+              onBlur={() => setAdding(null)}
+            />
+          )}
+          {node.items.map((child) => (
+            <Folder key={child.id} node={child} onInsert={onInsert} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }
 
 export default Folder

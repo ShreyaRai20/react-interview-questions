@@ -1,69 +1,36 @@
-import { useEffect, useState } from "react"
+// #chunk
+import { useEffect, useState } from 'react'
+import ProductPage from './ProductPage'
 
-
+const PAGE_SIZE = 10
 
 function PaginationOne() {
+  const [products, setProducts] = useState([])
+  const [page, setPage] = useState(1)
+  const [error, setError] = useState(false)
 
-    const [products, setProducts] = useState([])
-    const [page, setPage] = useState(1)
+  useEffect(() => {
+    fetch('https://dummyjson.com/products?limit=100')
+      .then((res) => res.json())
+      .then((data) => setProducts(data.products))
+      .catch(() => setError(true))
+  }, []) // runs once
 
-    const fetchProducts = async () => {
-        const res = await fetch('https://dummyjson.com/products?limit=100')
-        const data = await res.json()
+  // #chunk
+  const start = (page - 1) * PAGE_SIZE
+  const visibleProducts = products.slice(start, start + PAGE_SIZE)
 
-        if (data && data.products) {
-            setProducts(data.products)
-        }
-    }
+  if (error) return <p>Could not load the products.</p>
+  if (products.length === 0) return <p>Loading products...</p>
 
-    useEffect(() => {
-        fetchProducts()
-    }, [])
-
-    const selectPageHandler = (selectedPage) => {
-        if (selectedPage >= 1 &&
-            selectedPage <= products.length / 10 &&
-            selectedPage !== page
-        ) {
-            setPage(selectedPage)
-        }
-    }
-
-
-
-
-    return (
-        <div className='max-w-6xl mx-auto bg-white rounded-lg shadow-lg p-6'>
-            {products.length > 0 && <div className="m-5 p-0 flex flex-wrap gap-1">
-                {
-                    products.slice(page * 10 - 10, page * 10).map((product) => {
-                        return <span className="w-30 shadow-lg p-4 " key={product.id}>
-                            <img src={product.thumbnail} alt='' className="h-30" />
-                            {product.title}
-                        </span>
-                    })
-                }
-            </div>
-            }
-            {
-                products.length > 0 && <div className="my-4 p-2.5 flex justify-center gap-1">
-                    <span className={`py-4 px-5 bg-amber-200 shadow-lg cursor-pointer ${page <= 1 && 'invisible'}`}
-                        onClick={() => selectPageHandler(page - 1)}>⬅️</span>
-                    <span className="flex justify-center gap-1">
-                        {
-                            [...Array(products.length / 10)].map((_, i) => <span
-                                className={`py-4 px-5  shadow-lg cursor-pointer ${page === i + 1 ? 'bg-gray-500' : 'bg-amber-200'}`}
-                                key={i}
-                                onClick={() => selectPageHandler(i + 1)}
-                            >{i + 1}</span>)
-                        }
-                    </span>
-                    <span className={`py-4 px-5 bg-amber-200 shadow-lg cursor-pointer ${page >= products.length / 10 && 'invisible'}`} onClick={() => selectPageHandler(page + 1)}>➡️</span>
-                </div>
-            }
-        </div>
-    )
+  return (
+    <ProductPage
+      products={visibleProducts}
+      page={page}
+      totalPages={Math.ceil(products.length / PAGE_SIZE)}
+      onPageChange={setPage}
+    />
+  )
 }
 
 export default PaginationOne
-

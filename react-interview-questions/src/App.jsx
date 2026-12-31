@@ -1,31 +1,37 @@
-import QuesFour from "./questions/question-4-memory-game/QuesFour"
-import QuesOne from "./questions/question-1-cinema-seat-booking/QuesOne"
-import QuesThree from "./questions/question-3-pagination/QuesThree"
-import QuesTwo from "./questions/question-2-file-explorer/QuesTwo"
-import QuestionFive from "./questions/question-5-progress-bar/QuestionFive"
-import QuesSix from "./questions/question-6-grid-lights/QuesSix"
-import QuesSeven from "./questions/question-7-tic-tac-toe/QuesSeven"
-import "bootstrap/dist/css/bootstrap.min.css";
-import Sidebar from "./components/Sidebar"
-
-import { Outlet } from 'react-router-dom'
-
+import { Link, Outlet, ScrollRestoration } from 'react-router-dom'
 
 function App() {
-
-
   return (
-    <div className='container-fluid'>
-      <div className='container'>
-        <div className="row">
-          <div className="col-2">
-            <Sidebar />
-          </div>
-          <div className=" h-screen col-10 overflow-auto bg-amber-50">
-            <Outlet />
-          </div>
+    <div className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 py-6">
+        <Link to="/" className="py-2 font-bold">React Interview Questions</Link>
+        <Link to="/" className="py-2 underline hover:no-underline">All questions</Link>
+      </header>
+      <main>
+        <Outlet />
+      </main>
+      <footer className="mt-20 flex flex-wrap items-center justify-between gap-x-6 border-t border-haze pt-6">
+        <p>Created by <span className="font-bold">Shreya Rai</span></p>
+        <div className="flex gap-6">
+          <a
+            href="https://www.linkedin.com/in/shreyarai20"
+            target="_blank"
+            rel="noreferrer"
+            className="py-2 underline hover:no-underline"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://www.instagram.com/its.shreyarai/"
+            target="_blank"
+            rel="noreferrer"
+            className="py-2 underline hover:no-underline"
+          >
+            Instagram
+          </a>
         </div>
-      </div>
+      </footer>
+      <ScrollRestoration />
     </div>
   )
 }
